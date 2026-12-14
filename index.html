@@ -3,339 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Психологический эксперимент</title>
-
+<title>Насколько хорошо ты знаешь себя?</title>
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #f5f5f2;
-  color: #252525;
+  padding: 30px 16px;
+  background: #f4f5f7;
+  color: #252936;
   font-family: Arial, sans-serif;
   line-height: 1.6;
 }
 
-main {
-  max-width: 760px;
-  margin: 55px auto;
-  padding: 0 22px;
-}
-
-.tag {
-  color: #777;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: 36px;
-  line-height: 1.2;
-  font-weight: 600;
-  margin: 18px 0;
-}
-
-h2 {
-  font-size: 23px;
-  margin-top: 0;
-}
-
-.intro {
-  color: #666;
-  font-size: 17px;
-}
-
-.panel {
+.container {
+  max-width: 720px;
+  margin: 0 auto;
   background: white;
-  padding: 30px;
-  border-radius: 14px;
-  margin-top: 28px;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
 }
+
+h1 { font-size: 27px; line-height: 1.25; }
+h2 { font-size: 21px; margin-top: 28px; }
+
+.intro { color: #656b78; margin-bottom: 28px; }
 
 .question {
-  padding: 20px 0;
-  border-bottom: 1px solid #eee;
-}
-
-.question:last-child {
-  border-bottom: none;
+  padding: 18px 0;
+  border-bottom: 1px solid #e8eaf0;
 }
 
 .question-title {
-  font-weight: 600;
+  font-weight: bold;
   margin-bottom: 12px;
 }
 
-.option {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 12px 0;
+label {
+  display: block;
+  padding: 7px 0;
   cursor: pointer;
-  font-size: 15px;
 }
 
-.option input {
-  margin-top: 5px;
-  accent-color: #292929;
-}
+input[type="radio"] { margin-right: 9px; }
 
 button {
-  display: block;
-  width: 100%;
-  padding: 17px;
-  margin-top: 28px;
   border: 0;
-  border-radius: 8px;
-  background: #292929;
+  border-radius: 9px;
+  padding: 13px 20px;
+  background: #343c55;
   color: white;
   font-size: 15px;
   cursor: pointer;
+  margin-top: 22px;
 }
 
-button:hover {
-  background: #444;
-}
+button:hover { background: #20283e; }
 
-button:disabled {
-  background: #999;
-  cursor: not-allowed;
-}
+.hidden { display: none; }
 
 .portrait {
-  font-size: 16px;
-  line-height: 1.85;
+  background: #f5f6fa;
+  padding: 22px;
+  border-radius: 12px;
+  margin-top: 20px;
 }
 
-#portraitSection,
-#ratingSection,
-#truth {
-  display: none;
-}
+.rating { margin-top: 28px; }
 
 iframe {
   width: 100%;
-  min-height: 650px;
+  min-height: 500px;
   border: none;
-  margin-top: 15px;
 }
 
-#truth {
-  margin-top: 25px;
-  padding: 25px;
-  background: #e9e9e3;
-  border-radius: 12px;
-}
-
-.notice {
-  color: #777;
-  font-size: 13px;
-  margin-top: 18px;
-}
-
-footer {
-  color: #888;
-  font-size: 13px;
-  text-align: center;
-  margin: 45px 0 25px;
-}
-
-max-width: 500px {
-  main { margin: 30px auto; }
-  h1 { font-size: 30px; }
-  .panel { padding: 22px; }
+@media (max-width: 600px) {
+  .container { padding: 22px 18px; }
+  h1 { font-size: 23px; }
 }
 </style>
 </head>
 
 <body>
-<main>
+<div class="container">
 
-  <div class="tag">Психологический эксперимент</div>
+<h1>Насколько хорошо ты знаешь себя?</h1>
+<p class="intro">
+Ответь на несколько вопросов о себе, получи психологический портрет
+и оцени, насколько точно он тебя описывает.
+</p>
 
-  <h1>Насколько хорошо ты знаешь себя?</h1>
+<form id="testForm">
 
-  <p class="intro">
-    Ответь на несколько вопросов о себе, получи психологический портрет
-    и оцени, насколько точно он тебя описывает.
-  </p>
+<div class="question">
+<div class="question-title">1. Как ты обычно ведешь себя при знакомстве с новыми людьми?</div>
+<label><input type="radio" name="q1" value="1" required>Легко начинаю общение, быстро нахожу общие темы</label>
+<label><input type="radio" name="q1" value="2">Сначала присматриваюсь к человеку</label>
+<label><input type="radio" name="q1" value="3">Всё зависит от атмосферы моего настроения</label>
+<label><input type="radio" name="q1" value="4">Предпочитаю, когда другой человек проявляет инициативу</label>
+</div>
 
-  <section class="panel" id="testSection">
-    <h2>Небольшой тест</h2>
-    <p>Выбери по одному варианту ответа на каждый вопрос.</p>
+<div class="question">
+<div class="question-title">2. Как ты обычно принимаешь важные решения?</div>
+<label><input type="radio" name="q2" value="1" required>Тщательно анализирую возможные варианты</label>
+<label><input type="radio" name="q2" value="2">Чаще доверяю интуиции</label>
+<label><input type="radio" name="q2" value="3">Советуюсь с людьми, которым доверяю</label>
+<label><input type="radio" name="q2" value="4">Стараюсь не откладывать решения надолго</label>
+</div>
 
-    <form id="testForm">
+<div class="question">
+<div class="question-title">3. Что ты обычно делаешь, когда сталкиваешься с трудностями?</div>
+<label><input type="radio" name="q3" value="1" required>Сразу пытаюсь найти решение</label>
+<label><input type="radio" name="q3" value="2">Сначала обдумываю ситуацию</label>
+<label><input type="radio" name="q3" value="3">Обращаюсь за поддержкой к близким</label>
+<label><input type="radio" name="q3" value="4">Иногда беру паузу, чтобы разобраться в мыслях</label>
+</div>
 
-      <div class="question">
-        <div class="question-title">1. Как ты обычно ведёшь себя при знакомстве с новыми людьми?</div>
-        <label class="option"><input type="radio" name="q1" required> Легко начинаю общение, быстро нахожу общие темы</label>
-        <label class="option"><input type="radio" name="q1"> Сначала присматриваюсь к человеку</label>
-        <label class="option"><input type="radio" name="q1"> Всё зависит от атмосферы и моего настроения</label>
-        <label class="option"><input type="radio" name="q1"> Предпочитаю, когда другой человек проявляет инициативу</label>
-      </div>
+<div class="question">
+<div class="question-title">4. Насколько для тебя важно мнение окружающих?</div>
+<label><input type="radio" name="q4" value="1" required>Довольно важно, особенно мнение близких</label>
+<label><input type="radio" name="q4" value="2">Выслушиваю других, но решаю самостоятельно</label>
+<label><input type="radio" name="q4" value="3">Зависит от того, кто именно высказывает мнение</label>
+<label><input type="radio" name="q4" value="4">Стараюсь не ориентироваться на чужие оценки</label>
+</div>
 
-      <div class="question">
-        <div class="question-title">2. Как ты обычно принимаешь важные решения?</div>
-        <label class="option"><input type="radio" name="q2" required> Тщательно анализирую возможные варианты</label>
-        <label class="option"><input type="radio" name="q2"> Чаще доверяю интуиции</label>
-        <label class="option"><input type="radio" name="q2"> Советуюсь с людьми, которым доверяю</label>
-        <label class="option"><input type="radio" name="q2"> Стараюсь не откладывать решения надолго</label>
-      </div>
+<div class="question">
+<div class="question-title">5. Как ты относишься к переменам?</div>
+<label><input type="radio" name="q5" value="1" required>Люблю новое и стараюсь использовать возможности</label>
+<label><input type="radio" name="q5" value="2">Предпочитаю стабильность и привычный порядок</label>
+<label><input type="radio" name="q5" value="3">Сначала испытываю сомнения, но потом привыкаю</label>
+<label><input type="radio" name="q5" value="4">Отношение зависит от того, насколько серьёзны перемены</label>
+</div>
 
-      <div class="question">
-        <div class="question-title">3. Что ты обычно делаешь, когда сталкиваешься с трудностями?</div>
-        <label class="option"><input type="radio" name="q3" required> Сразу пытаюсь найти решение</label>
-        <label class="option"><input type="radio" name="q3"> Сначала обдумываю ситуацию</label>
-        <label class="option"><input type="radio" name="q3"> Обращаюсь за поддержкой к близким</label>
-        <label class="option"><input type="radio"колько точно этот портрет характеризует тебя?
-      Ответь на вопрос ниже.
-    </p>
+<div class="question">
+<div class="question-title">6. Что тебе ближе всего?</div>
+<label><input type="radio" name="q6" value="1" required>Планировать будущее, ставить цели</label>
+<label><input type="radio" name="q6" value="2">Жить настоящим и не строить слишком много планов</label>
+<label><input type="radio" name="q6" value="3">Сочетать планирование со спонтанностью</label>
+<label><input type="radio" name="q6" value="4">Действовать по обстоятельствам</label>
+</div>
 
-    <script src="https://forms.yandex.ru/_static/embed.js"></script>
-    <iframe
-      src="https://forms.yandex.ru/u/6b1fd1194a052d12f7430f5c?iframe=1"
-      frameborder="0"
-      name="ya-form-6b1fd1194a052d12f7430f5c"
-      title="Оценка психологического портрета">
-    </iframe>
+<div class="question">
+<div class="question-title">7. Как ты обычно реагируешь на критику?</div>
+<label><input type="radio" name="q7" value="1" required>Стараюсь понять, есть ли в ней рациональное зерно</label>
+<label><input type="radio" name="q7" value="2">Могу долго обдумывать услышанное</label>
+<label><input type="radio" name="q7" value="3">Сначала реагирую эмоционально, потом анализирую</label>
+<label><input type="radio" name="q7" value="4">Не придаю большого значения чужим замечаниям</label>
+</div>
 
-    <button type="button" onclick="showTruth()">
-      Я отправил(а) оценку — узнать правду
-    </button>
+<div class="question">
+<div class="question-title">8. Что для тебя наиболее важно в отношениях с людьми?</div>
+<label><input type="radio" name="q8" value="1" required>Искренность и доверие</label>
+<label><input type="radio" name="q8" value="2">Взаимная поддержка и понимание</label>
+<label><input type="radio" name="q8" value="3">Уважение личных границ</label>
+<label><input type="radio" name="q8" value="4">Общие интересы и позитивные эмоции</label>
+</div>
 
-    <div id="truth">
-      <h2>Ты столкнулся с эффектом Барнума!</h2>
+<button type="submit">Получить мой портрет</button>
+</form>
 
-      <p>
-        На самом деле это описание не было составлено специально для тебя.
-        Оно одинаковое для всех участников эксперимента, хотя может казаться
-        удивительно точным и личным.
-      </p>
+<section id="result" class="hidden">
+<h2>Твой психологический портрет</h2>
 
-      <p>
-        Это явление называется эффектом Барнума — психологический феномен,
-        при котором человек склонен воспринимать общие характеристики
-        личности как уникальное описание самого себя.
-      </p>
+<div class="portrait">
+<p>
+Ты человек, который сочетает в себе уверенность и чувствительность.
+Иногда тебе нравится находиться в центре внимания, но в другие моменты
+хочется побыть наедине с собой. Ты ценишь искренность и не любишь,
+когда окружающие пытаются тобой управлять. При этом мнение близких
+людей для тебя действительно важно. У тебя есть способности, которые
+ты не всегда используешь в полной мере. Иногда ты сомневаешься в себе,
+хотя со стороны можешь казаться уверенным человеком. Ты хочешь,
+чтобы тебя понимали, но не всегда готов открыто рассказывать о своих
+переживаниях. Тебе важно чувствовать, что тебя принимают таким,
+какой ты есть.
+</p>
+</div>
 
-      <p>
-        Именно поэтому даже универсальный текст может показаться нам
-        удивительно персональным.
-      </p>
+<div class="rating">
+<h2>Насколько точно это описание характеризует тебя?</h2>
+<p>Оцени от 1 (совсем не точно) до 5 (очень точно).</p>
 
-      <p><b>Спасибо за участие в эксперименте!</b></p>
-    </div>
-  </section>
+<script src="https://forms.yandex.ru/_static/embed.js"></script>
+<iframe
+src="https://forms.yandex.ru/u/6b1fd1194a052d12f7430f5c?iframe=1"
+name="ya-form-6b1fd1194a052d12f7430f5c"
+width="650">
+</iframe>
 
-  <footer>
-    Учебный проект · Исследование эффекта Барнума
-  </footer>
+<button type="button" id="reveal">Я отправил(а) оценку — узнать правду</button>
+</div>
+</section>
 
-</main>
+<section id="truth" class="hidden">
+<h2>А теперь самое интересное!</h2>
+<p>
+Все участники этого теста получили один и тот же психологический портрет.
+Он не зависел от твоих ответов на вопросы.
+</p>
+<p>
+Почему же описание могло показаться таким точным?
+</p>
+<p>
+Это называется <b>эффектом Барнума</b> — психологическое явление,
+при котором люди склонны воспринимать общие и расплывчатые описания
+личности как точные характеристики именно себя.
+</p>
+<p>
+Именно это явление мы и исследуем в нашем эксперименте!
+</p>
+</section>
+
+</div>
 
 <script>
-document.getElementById("testForm").addEventListener("submit", function(event) {
+const testForm = document.getElementById("testForm");
+const result = document.getElementById("result");
+const truth = document.getElementById("truth");
+
+testForm.addEventListener("submit", function(event) {
   event.preventDefault();
-
-  document.getElementById("portraitSection").style.display = "block";
-  document.getElementById("ratingSection").style.display = "block";
-
-  document.getElementById("portraitSection").scrollIntoView({
-    behavior: "smooth"
-  });
+  result.classList.remove("hidden");
+  result.scrollIntoView({ behavior: "smooth" });
 });
 
-function showTruth() {
-  const truth = document.getElementById("truth");
-  truth.style.display = "block";
-
-  truth.scrollIntoView({
-    behavior: "smooth"
-  });
-}
+document.getElementById("reveal").addEventListener("click", function() {
+  truth.classList.remove("hidden");
+  truth.scrollIntoView({ behavior: "smooth" });
+});
 </script>
 
 </body>
-</html> name="q3"> Иногда беру паузу, чтобы разобраться в мыслях</label>
-      </div>
-
-      <div class="question">
-        <div class="question-title">4. Насколько для тебя важно мнение окружающих?</div>
-        <label class="option"><input type="radio" name="q4" required> Довольно важно, особенно мнение близких</label>
-        <label class="option"><input type="radio" name="q4"> Выслушиваю других, но решаю самостоятельно</label>
-        <label class="option"><input type="radio" name="q4"> Зависит от того, кто именно высказывает мнение</label>
-        <label class="option"><input type="radio" name="q4"> Стараюсь не ориентироваться на чужие оценки</label>
-      </div>
-
-      <div class="question">
-        <div class="question-title">5. Как ты относишься к переменам?</div>
-        <label class="option"><input type="radio" name="q5" required> Люблю новое и стараюсь использовать возможности</label>
-        <label class="option"><input type="radio" name="q5"> Предпочитаю стабильность и привычный порядок</label>
-        <label class="option"><input type="radio" name="q5"> Сначала испытываю сомнения, но потом привыкаю</label>
-        <label class="option"><input type="radio" name="q5"> Отношение зависит от того, насколько серьёзны перемены</label>
-      </div>
-
-      <div class="question">
-        <div class="question-title">6. Что тебе ближе всего?</div>
-        <label class="option"><input type="radio" name="q6" required> Планировать будущее, ставить цели</label>
-        <label class="option"><input type="radio" name="q6"> Жить настоящим и не строить слишком много планов</label>
-        <label class="option"><input type="radio" name="q6"> Сочетать планирование со спонтанностью</label>
-        <label class="option"><input type="radio" name="q6"> Действовать по обстоятельствам</label>
-      </div>
-
-      <div class="question">
-        <div class="question-title">7. Как ты обычно реагируешь на критику?</div>
-        <label class="option"><input type="radio" name="q7" required> Стараюсь понять, есть ли в ней рациональное зерно</label>
-        <label class="option"><input type="radio" name="q7"> Могу долго обдумывать услышанное</label>
-        <label class="option"><input type="radio" name="q7"> Сначала реагирую эмоционально, потом анализирую</label>
-        <label class="option"><input type="radio" name="q7"> Не придаю большого значения чужим замечаниям</label>
-      </div>
-
-      <div class="question">
-        <div class="question-title">8. Что для тебя наиболее важно в отношениях с людьми?</div>
-        <label class="option"><input type="radio" name="q8" required> Искренность и доверие</label>
-        <label class="option"><input type="radio" name="q8"> Взаимная поддержка и понимание</label>
-        <label class="option"><input type="radio" name="q8"> Уважение личных границ</label>
-        <label class="option"><input type="radio" name="q8"> Общие интересы и позитивные эмоции</label>
-      </div>
-
-      <button type="submit">Получить психологический портрет</button>
-    </form>
-
-    <p class="notice">
-      Это учебный психологический эксперимент, а не профессиональная диагностика.
-    </p>
-  </section>
-
-  <section class="panel" id="portraitSection">
-    <h2>Твой психологический портрет</h2>
-
-    <div class="portrait">
-      Ты человек, который сочетает в себе уверенность и чувствительность.
-      Иногда тебе нравится находиться в центре внимания, но в другие моменты
-      хочется побыть наедине с собой.
-
-      
-
-      Ты ценишь искренность и не любишь, когда окружающие пытаются тобой
-      управлять. При этом мнение близких людей для тебя действительно важно.
-
-      
-
-      У тебя есть способности, которые ты не всегда используешь в полной мере.
-      Иногда ты сомневаешься в себе, хотя со стороны можешь казаться уверенным
-      человеком.
-
-      
-
-      Ты хочешь, чтобы тебя понимали, но не всегда готов открыто рассказывать
-      о своих переживаниях. Тебе важно чувствовать, что тебя принимают таким,
-      какой ты есть.
-    </div>
-  </section>
-
-  <section class="panel" id="ratingSection">
-    <h2>Оцени описание</h2>
-    <p>
-      Нас
+</html>
