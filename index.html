@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Психологический эксперимент</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -37,7 +38,7 @@ h1 {
 
 h2 {
   font-size: 23px;
-  margin-top: 38px;
+  margin-top: 0;
 }
 
 .intro {
@@ -52,9 +53,32 @@ h2 {
   margin-top: 28px;
 }
 
-.portrait {
-  font-size: 16px;
-  line-height: 1.85;
+.question {
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.question:last-child {
+  border-bottom: none;
+}
+
+.question-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.option input {
+  margin-top: 5px;
+  accent-color: #292929;
 }
 
 button {
@@ -74,6 +98,22 @@ button:hover {
   background: #444;
 }
 
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.portrait {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+#portraitSection,
+#ratingSection,
+#truth {
+  display: none;
+}
+
 iframe {
   width: 100%;
   min-height: 650px;
@@ -82,11 +122,16 @@ iframe {
 }
 
 #truth {
-  display: none;
   margin-top: 25px;
   padding: 25px;
   background: #e9e9e3;
   border-radius: 12px;
+}
+
+.notice {
+  color: #777;
+  font-size: 13px;
+  margin-top: 18px;
 }
 
 footer {
@@ -95,21 +140,175 @@ footer {
   text-align: center;
   margin: 45px 0 25px;
 }
+
+max-width: 500px {
+  main { margin: 30px auto; }
+  h1 { font-size: 30px; }
+  .panel { padding: 22px; }
+}
 </style>
 </head>
 
 <body>
 <main>
+
   <div class="tag">Психологический эксперимент</div>
 
   <h1>Насколько хорошо ты знаешь себя?</h1>
 
   <p class="intro">
-    Прочитай описание личности и оцени, насколько точно оно тебя характеризует.
-    Постарайся отвечать искренне.
+    Ответь на несколько вопросов о себе, получи психологический портрет
+    и оцени, насколько точно он тебя описывает.
   </p>
 
-  <section class="panel">
+  <section class="panel" id="testSection">
+    <h2>Небольшой тест</h2>
+    <p>Выбери по одному варианту ответа на каждый вопрос.</p>
+
+    <form id="testForm">
+
+      <div class="question">
+        <div class="question-title">1. Как ты обычно ведёшь себя при знакомстве с новыми людьми?</div>
+        <label class="option"><input type="radio" name="q1" required> Легко начинаю общение, быстро нахожу общие темы</label>
+        <label class="option"><input type="radio" name="q1"> Сначала присматриваюсь к человеку</label>
+        <label class="option"><input type="radio" name="q1"> Всё зависит от атмосферы и моего настроения</label>
+        <label class="option"><input type="radio" name="q1"> Предпочитаю, когда другой человек проявляет инициативу</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">2. Как ты обычно принимаешь важные решения?</div>
+        <label class="option"><input type="radio" name="q2" required> Тщательно анализирую возможные варианты</label>
+        <label class="option"><input type="radio" name="q2"> Чаще доверяю интуиции</label>
+        <label class="option"><input type="radio" name="q2"> Советуюсь с людьми, которым доверяю</label>
+        <label class="option"><input type="radio" name="q2"> Стараюсь не откладывать решения надолго</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">3. Что ты обычно делаешь, когда сталкиваешься с трудностями?</div>
+        <label class="option"><input type="radio" name="q3" required> Сразу пытаюсь найти решение</label>
+        <label class="option"><input type="radio" name="q3"> Сначала обдумываю ситуацию</label>
+        <label class="option"><input type="radio" name="q3"> Обращаюсь за поддержкой к близким</label>
+        <label class="option"><input type="radio"колько точно этот портрет характеризует тебя?
+      Ответь на вопрос ниже.
+    </p>
+
+    <script src="https://forms.yandex.ru/_static/embed.js"></script>
+    <iframe
+      src="https://forms.yandex.ru/u/6b1fd1194a052d12f7430f5c?iframe=1"
+      frameborder="0"
+      name="ya-form-6b1fd1194a052d12f7430f5c"
+      title="Оценка психологического портрета">
+    </iframe>
+
+    <button type="button" onclick="showTruth()">
+      Я отправил(а) оценку — узнать правду
+    </button>
+
+    <div id="truth">
+      <h2>Ты столкнулся с эффектом Барнума!</h2>
+
+      <p>
+        На самом деле это описание не было составлено специально для тебя.
+        Оно одинаковое для всех участников эксперимента, хотя может казаться
+        удивительно точным и личным.
+      </p>
+
+      <p>
+        Это явление называется эффектом Барнума — психологический феномен,
+        при котором человек склонен воспринимать общие характеристики
+        личности как уникальное описание самого себя.
+      </p>
+
+      <p>
+        Именно поэтому даже универсальный текст может показаться нам
+        удивительно персональным.
+      </p>
+
+      <p><b>Спасибо за участие в эксперименте!</b></p>
+    </div>
+  </section>
+
+  <footer>
+    Учебный проект · Исследование эффекта Барнума
+  </footer>
+
+</main>
+
+<script>
+document.getElementById("testForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("portraitSection").style.display = "block";
+  document.getElementById("ratingSection").style.display = "block";
+
+  document.getElementById("portraitSection").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+function showTruth() {
+  const truth = document.getElementById("truth");
+  truth.style.display = "block";
+
+  truth.scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html> name="q3"> Иногда беру паузу, чтобы разобраться в мыслях</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">4. Насколько для тебя важно мнение окружающих?</div>
+        <label class="option"><input type="radio" name="q4" required> Довольно важно, особенно мнение близких</label>
+        <label class="option"><input type="radio" name="q4"> Выслушиваю других, но решаю самостоятельно</label>
+        <label class="option"><input type="radio" name="q4"> Зависит от того, кто именно высказывает мнение</label>
+        <label class="option"><input type="radio" name="q4"> Стараюсь не ориентироваться на чужие оценки</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">5. Как ты относишься к переменам?</div>
+        <label class="option"><input type="radio" name="q5" required> Люблю новое и стараюсь использовать возможности</label>
+        <label class="option"><input type="radio" name="q5"> Предпочитаю стабильность и привычный порядок</label>
+        <label class="option"><input type="radio" name="q5"> Сначала испытываю сомнения, но потом привыкаю</label>
+        <label class="option"><input type="radio" name="q5"> Отношение зависит от того, насколько серьёзны перемены</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">6. Что тебе ближе всего?</div>
+        <label class="option"><input type="radio" name="q6" required> Планировать будущее, ставить цели</label>
+        <label class="option"><input type="radio" name="q6"> Жить настоящим и не строить слишком много планов</label>
+        <label class="option"><input type="radio" name="q6"> Сочетать планирование со спонтанностью</label>
+        <label class="option"><input type="radio" name="q6"> Действовать по обстоятельствам</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">7. Как ты обычно реагируешь на критику?</div>
+        <label class="option"><input type="radio" name="q7" required> Стараюсь понять, есть ли в ней рациональное зерно</label>
+        <label class="option"><input type="radio" name="q7"> Могу долго обдумывать услышанное</label>
+        <label class="option"><input type="radio" name="q7"> Сначала реагирую эмоционально, потом анализирую</label>
+        <label class="option"><input type="radio" name="q7"> Не придаю большого значения чужим замечаниям</label>
+      </div>
+
+      <div class="question">
+        <div class="question-title">8. Что для тебя наиболее важно в отношениях с людьми?</div>
+        <label class="option"><input type="radio" name="q8" required> Искренность и доверие</label>
+        <label class="option"><input type="radio" name="q8"> Взаимная поддержка и понимание</label>
+        <label class="option"><input type="radio" name="q8"> Уважение личных границ</label>
+        <label class="option"><input type="radio" name="q8"> Общие интересы и позитивные эмоции</label>
+      </div>
+
+      <button type="submit">Получить психологический портрет</button>
+    </form>
+
+    <p class="notice">
+      Это учебный психологический эксперимент, а не профессиональная диагностика.
+    </p>
+  </section>
+
+  <section class="panel" id="portraitSection">
     <h2>Твой психологический портрет</h2>
 
     <div class="portrait">
@@ -136,59 +335,7 @@ footer {
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="ratingSection">
     <h2>Оцени описание</h2>
     <p>
-      Насколько точно этот портрет характеризует тебя?
-      Ответь на вопрос ниже.
-    </p>
-
-    <script src="https://forms.yandex.ru/_static/embed.js"></script>
-    <iframe
-      src="https://forms.yandex.ru/u/6b1fd1194a052d12f7430f5c?iframe=1"
-      name="ya-form-6b1fd1194a052d12f7430f5c"
-      title="Оценка психологического портрета">
-    </iframe>
-
-    <button onclick="showTruth()">
-      Я отправил(а) оценку — узнать правду
-    </button>
-
-    <div id="truth">
-      <h2>Ты столкнулся с эффектом Барнума!</h2>
-
-      <p>
-        На самом деле это описание не было составлено специально для тебя.
-        Оно подходит очень многим людям, хотя может казаться удивительно
-        точным и личным.
-      </p>
-
-      <p>
-        Это явление называется эффектом Барнума — психологический феномен,
-        при котором человек склонен воспринимать общие характеристики
-        личности как уникальное описание самого себя.
-      </p>
-
-      <p>
-        Именно поэтому даже универсальный текст может показаться нам
-        удивительно персональным.
-      </p>
-
-      <p><b>Спасибо за участие в эксперименте!</b></p>
-    </div>
-  </section>
-
-  <footer>
-    Учебный проект · Исследование эффекта Барнума
-  </footer>
-</main>
-
-<script>
-function showTruth() {
-  const truth = document.getElementById("truth");
-  truth.style.display = "block";
-  truth.scrollIntoView({ behavior: "smooth" });
-}
-</script>
-</body>
-</html>
+      Нас
