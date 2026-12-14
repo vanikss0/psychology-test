@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Психологический эксперимент</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f5f5f2;
+  color: #252525;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 760px;
+  margin: 55px auto;
+  padding: 0 22px;
+}
+
+.tag {
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 18px 0;
+}
+
+h2 {
+  font-size: 23px;
+  margin-top: 38px;
+}
+
+.intro {
+  color: #666;
+  font-size: 17px;
+}
+
+.panel {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  margin-top: 28px;
+}
+
+.portrait {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin-top: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: #292929;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #444;
+}
+
+iframe {
+  width: 100%;
+  min-height: 650px;
+  border: none;
+  margin-top: 15px;
+}
+
+#truth {
+  display: none;
+  margin-top: 25px;
+  padding: 25px;
+  background: #e9e9e3;
+  border-radius: 12px;
+}
+
+footer {
+  color: #888;
+  font-size: 13px;
+  text-align: center;
+  margin: 45px 0 25px;
+}
+</style>
+</head>
+
+<body>
+<main>
+  <div class="tag">Психологический эксперимент</div>
+
+  <h1>Насколько хорошо ты знаешь себя?</h1>
+
+  <p class="intro">
+    Прочитай описание личности и оцени, насколько точно оно тебя характеризует.
+    Постарайся отвечать искренне.
+  </p>
+
+  <section class="panel">
+    <h2>Твой психологический портрет</h2>
+
+    <div class="portrait">
+      Ты человек, который сочетает в себе уверенность и чувствительность.
+      Иногда тебе нравится находиться в центре внимания, но в другие моменты
+      хочется побыть наедине с собой.
+
+      
+
+      Ты ценишь искренность и не любишь, когда окружающие пытаются тобой
+      управлять. При этом мнение близких людей для тебя действительно важно.
+
+      
+
+      У тебя есть способности, которые ты не всегда используешь в полной мере.
+      Иногда ты сомневаешься в себе, хотя со стороны можешь казаться уверенным
+      человеком.
+
+      
+
+      Ты хочешь, чтобы тебя понимали, но не всегда готов открыто рассказывать
+      о своих переживаниях. Тебе важно чувствовать, что тебя принимают таким,
+      какой ты есть.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Оцени описание</h2>
+    <p>
+      Насколько точно этот портрет характеризует тебя?
+      Ответь на вопрос ниже.
+    </p>
+
+    <script src="https://forms.yandex.ru/_static/embed.js"></script>
+    <iframe
+      src="https://forms.yandex.ru/u/6b1fd1194a052d12f7430f5c?iframe=1"
+      name="ya-form-6b1fd1194a052d12f7430f5c"
+      title="Оценка психологического портрета">
+    </iframe>
+
+    <button onclick="showTruth()">
+      Я отправил(а) оценку — узнать правду
+    </button>
+
+    <div id="truth">
+      <h2>Ты столкнулся с эффектом Барнума!</h2>
+
+      <p>
+        На самом деле это описание не было составлено специально для тебя.
+        Оно подходит очень многим людям, хотя может казаться удивительно
+        точным и личным.
+      </p>
+
+      <p>
+        Это явление называется эффектом Барнума — психологический феномен,
+        при котором человек склонен воспринимать общие характеристики
+        личности как уникальное описание самого себя.
+      </p>
+
+      <p>
+        Именно поэтому даже универсальный текст может показаться нам
+        удивительно персональным.
+      </p>
+
+      <p><b>Спасибо за участие в эксперименте!</b></p>
+    </div>
+  </section>
+
+  <footer>
+    Учебный проект · Исследование эффекта Барнума
+  </footer>
+</main>
+
+<script>
+function showTruth() {
+  const truth = document.getElementById("truth");
+  truth.style.display = "block";
+  truth.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+</body>
+</html>
